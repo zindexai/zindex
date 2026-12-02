@@ -99,6 +99,8 @@ Edges: { id, kind: "edge", from: { elementId }, to: { elementId }, router?: "ort
   - In a Google Cloud diagram, marking some but not all of a global load balancer's lines into two Regions widens the gap between the Regions. The nodes past the gap move, as they do for an edit that needs room.
   - updateEdge or updateNode with emphasis: null removes it. Mermaid views leave it out (EMPHASIS_NOT_EXPORTED); Mermaid edits keep it.
 
+Write a line break in a label, a frame's title or a text element's text as \n. In JSON, a `<br>`, `<br/>` or `<br />` there is saved as \n, and the save returns a LABEL_BREAK_TAG_CONVERTED note: nothing to fix, write \n next time. Any other tag, entity or Markdown in JSON is drawn as typed; in Mermaid text it is removed. Write a sequence fragment's title and each guard on one line.
+
 Long labels wrap on their own: a node's textStyle.wrap defaults to "auto", which keeps the label on one line up to 250 px (400 px for a diamond) and wraps a longer one there in even lines, the node growing taller, and wider only to fit a word wider than that; wrap: "none" keeps one line however long. Lines break at spaces, after hyphens and slashes, and between Chinese or Japanese characters, never inside a word, number or date, except wrap: "character" with one wider than the node. Nodes saved before "auto" store "none": set "auto" with updateNode to wrap them.
 
 An edge's label wraps at 200 px, its text plus 4 px each side. Lines break where a node's label breaks, each taking every word that fits, and each line you write with \n wraps by itself.

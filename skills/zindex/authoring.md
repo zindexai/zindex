@@ -288,7 +288,7 @@ What it doesn't do, and what to do instead:
 Don't tint VPCs or subnets (AWS draws groups with no fill) or style the presets: a frame's style overrides its preset. A frame can take an icon too ("aws:lambda" for a group of functions): its border takes the service's color unless style sets a stroke or an accentColor. Don't wrap AWS diagrams in extensions.autoGroup bands; they are skipped here.
 
 ## Google Cloud architecture
-A Google Cloud diagram needs no coordinates: write Google's groups as frames with their presets, the services as nodes with gcp:* icons, and leave layout off all of them. The engine draws each node as Google's product card and each group as Google's Architecture Center diagrams do, and arranges them the same way.
+A Google Cloud diagram needs no coordinates: write Google's groups as frames with their presets, the services as nodes with gcp:* icons, and leave layout off all of them. The engine draws each node as Google's product card and each group as Google's Architecture Center diagrams do, and arranges them the same way. A "gcp.project" frame is Google's project. It isn't the Zindex project that "project" on diagram_create names, which groups diagrams and is never part of a scene.
 
 What to write:
 - diagramFamily "architecture" (or none; the arrangement applies to no other family).

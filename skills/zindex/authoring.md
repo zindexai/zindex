@@ -107,6 +107,7 @@ An edge's label wraps at 200 px, its text plus 4 px each side. Lines break where
 - A word wider than a line stays whole; wrap: "character" breaks it.
 - In flowchart, workflow and uiflow diagrams, a label written as EVENT [guard] / action breaks between its parts first.
 - A label with no clean place beside its line wraps narrower, in up to three lines (the lines you wrote, if more). wrap: "none", a sequence message's label and a label that can't break (one long identifier) keep their lines.
+- A label that still has no clean place on a horizontal or vertical line between two nodes that keep their positions stands beside the two nodes, level with the line, tied to it by a dashed line; the engine moves no node for it. A label with no place at all keeps its least bad place and returns EDGE_LABEL_OVER_NODE: move the nodes further apart with updateNode, or shorten the label with updateEdge. A bent, diagonal or curved line and a fresh layout of every node don't get this place.
 
 An edge's textStyle takes wrap alone (createEdge, updateEdge, setText); align and verticalAlign are refused, and setText ignores them. wrap: "none" keeps each line as written, which can run over lifelines or nodes. The 200 px can't be changed. A saved diagram's label wider than 200 px wraps the next time the diagram is drawn; set "none" to keep it on one line.
 

@@ -13,7 +13,7 @@ The plugin installs nothing that runs on your computer. The MCP server is remote
 
 ## Signing in
 
-Every tool needs a Zindex account. When your client connects, it sends you to a Zindex page. There you sign in or sign up, choose whether the agent may change diagrams or only read them, and choose **Allow**. If you belong to a team workspace, you also choose which workspace it works in. A new password account verifies its email on that page first; GitHub and Google sign-ups are verified at once. Each client's steps are below.
+Every tool needs a Zindex account. When your client connects, it sends you to a Zindex page. There you sign in or sign up, choose whether the agent may change diagrams or only read them, and choose **Allow**. If you belong to a team workspace, you also choose which workspaces it works in and where new diagrams are saved. A new password account verifies its email on that page first; GitHub and Google sign-ups are verified at once. Each client's steps are below.
 
 The plugin always connects with that sign-in. It carries no API key. To connect with an API key instead, skip the plugin and add the server yourself, as the [connect guide](https://zindex.ai/docs/tools/) shows.
 

@@ -175,7 +175,7 @@ Where a label must be readable, write it in a script the list above draws. Or ke
 ## When to reach for which element kind
 Before declaring "Zindex can't do X", check this list. Most "limitations" are actually unfamiliar primitives:
 
-- **Standalone text label** (titles, captions, callouts, legends, descriptive paragraphs OUTSIDE a node): use `{ kind: "text", text: "Section heading", layout: { mode: "absolute", x, y, width, height } }` in a scene, or `createText` (the same fields) in an edit. Text elements support `textStyle.wrap: "word"` for line-wrapped paragraphs and accept \n for explicit line breaks.
+- **Standalone text label** (titles, captions, callouts, notes that explain shapes, icons or acronyms, descriptive paragraphs OUTSIDE a node): use `{ kind: "text", text: "Section heading", layout: { mode: "absolute", x, y, width, height } }` in a scene, or `createText` (the same fields) in an edit. Text elements support `textStyle.wrap: "word"` for line-wrapped paragraphs and accept \n for explicit line breaks.
 - **A text or an image you place yourself**: with an absolute layout it stays where you write it, negative coordinates included, autoLayout included. A line or label that reaches left of or above 0 doesn't move the drawing to make room: the SVG's viewBox begins at a negative x or y instead.
 - **A frame with its own layout** is different. In flowchart, workflow, UI flow, architecture and entity-relationship diagrams and in diagrams without a family, autoLayout without elements removes the layout from every frame but a pool, a lane and a fragment.
 - **Nodes the engine places go clear of your text or image.** On a new diagram and on autoLayout without elements, the engine moves the whole drawing right or down, by the least distance that clears it. A node an edit adds goes clear of it too.
@@ -186,7 +186,9 @@ Before declaring "Zindex can't do X", check this list. Most "limitations" are ac
 - **Bullet lists in text**: just put unicode bullets in the text content, such as `text: "Features:\n• Fast\n• Reliable\n• Cheap"`. Combine with `textStyle: { wrap: "word" }` to wrap long bullets.
 - **A reference line across the drawing**: `{ kind: "guide", orientation: "horizontal" | "vertical", position: 250 }` draws a dashed line across the whole drawing. Nothing is placed by it, and nodes aren't kept clear of it, so to separate parts of a diagram use frames or, in architecture, layers.
 - **Dashed line on an edge or shape stroke**: set `style: { dash: [4, 4] }` (or any number array). Works on edges (`{ ..., style: { dash: [4, 4], stroke: "#cc0000" } }` for a red dashed arrow) and on element strokes.
-- **Custom fill/stroke colors**: inline `style: { fill: "#cccccc", stroke: "#cc0000", strokeWidth: 2 }` works on every element kind. Or define a named token in scene.styles.
+- **Custom fill/stroke colors**: inline `style: { fill: "#cccccc", stroke: "#cc0000", strokeWidth: 2 }` works on every element kind. Or name a style in the document's top-level `styles`.
+- **A legend for what colors and dashes mean**: give the style a `legend` label, named or inline, such as `styles: { changed: { fill: "#fed7aa", stroke: "#c2410c", legend: "Changes in this release" } }`. The engine draws each `legend` label once below the drawing, beside a sample of the style. It lists labeled styles only, so explain shapes, icons and acronyms with a text element (https://zindex.ai/docs/reference/rendering/#legend). Pair a color with a dash, or say it in the element's `label`, since a color alone doesn't reach every reader.
+- **Keeping a label right**: to leave one element out of the legend, give it a style with no `legend` label. `updateScene` replaces a named style whole, so send its `legend` again to keep the label.
 - **Image embed** (logos, screenshots): use `{ kind: "image", assetRef: "...", layout, fit? }`, its file a `data:` URI in the scene's `assets`. In an edit, `updateScene` with `assets`, then `createImage`.
 - **Hide without deleting**: `visible: false`. The element keeps its space but isn't drawn, nor any edge at it; a hidden frame hides only its box and title.
 - **A group around elements that have frames of their own** (an Auto Scaling group or security group across Availability Zones): a frame with `spans` instead of `children`, drawn around what it names, in architecture diagrams and diagrams without a family. Its targets keep their frames, and it takes no `children`, no `layout` and no place in another frame. Its box is one rectangle around its targets, so span things that sit together: a node inside it that it doesn't span gets `SPAN_COVERS_NODE`.
@@ -460,8 +462,8 @@ Org chart, network and sequence layouts ignore order. One an edit adds to an org
 ## Styles
 The `style` field on every element accepts EITHER a named-style string OR an inline style object: both forms validate.
 
-Inline (put directly on the element): `style: { fill, stroke, strokeWidth, dash, textColor, fontSize, cornerRadius, opacity, accentColor }`. `dash` takes a number array like [4,4] for dashed strokes.
-Named (define once in scene.styles, reference by key): `styles: { brand: { fill: "#003366" } }` then `style: "brand"` on each element.
+Inline (put directly on the element), with fields such as `style: { fill, stroke, strokeWidth, dash, textColor, fontSize, fontWeight, cornerRadius, opacity, accentColor, legend }`; Element types: Style lists them all (https://zindex.ai/docs/reference/element-types/#style). `dash` takes a number array like [4,4] for dashed strokes.
+Named (define once in the document's top-level `styles`, then give its name as `style`): `styles: { brand: { fill: "#003366" } }` then `style: "brand"` on each element.
 
 `accentColor` draws on four things:
 

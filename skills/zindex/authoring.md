@@ -25,6 +25,8 @@ Mixed mode: nodes WITH explicit layout are pinned. Nodes WITHOUT (or at exactly 
 - an edit moves one to another lane
 - a frame added or deleted around it would leave frames overlapping
 - an `order` constraint an edit adds finds its two nodes the wrong way around
+- an `align` an edit adds across the flow finds its nodes in different ranks
+- a node an `align` or a `sameRank` holds in a rank would stretch its frame over a neighbor, and the frame moves aside
 
 Positions are kept: after the first save the engine records each node's position in its layout, and later edits keep it, unless one of these happens. The engine then places the nodes it affects, and the edit's changed.moved lists them (and each node whose drawn size the edit saves):
 - a node that grows needs the room
@@ -42,6 +44,8 @@ Positions are kept: after the first save the engine records each node's position
 - the edit moves a task to another lane (it is placed again there)
 - an edit adds or deletes a frame around placed nodes and keeping them would leave frames overlapping or a frame holding a node that isn't its member
 - an `order` constraint the edit adds finds its two nodes the wrong way around
+- an `align` the edit adds across the flow finds its nodes in different ranks
+- a node an `align` or a `sameRank` holds in a rank would stretch its frame over a neighbor, and the frame moves aside
 
 New nodes are placed next to their neighbors, except a card in a layer (Layers, below). A node with lines to placed nodes follows the column rules below. Edges, labels and frames are redrawn each time. Sequence diagrams follow message order, so their nodes stay at x 0, y 0. An edit puts a lifeline or message in its place with after or before (Operations, below).
 
@@ -221,7 +225,8 @@ For steps with yes/no decisions and loops, use flowchart. For BPMN events and ga
 - architecture: service / database / queue / storage / externalSystem nodes (service for gateways, database for caches). Default LR auto-layout; an AWS or Google Cloud architecture with its groups is arranged by them instead (AWS architecture and Google Cloud architecture, below). **For architecture diagrams without explicit frames, set autoGroup: "byNodeType" in the document's top-level extensions to emit subtle background bands grouping nodes by their nodeType ("Services", "Databases", "External Systems", etc.)**: it lifts the diagram from a flat blob of boxes into a scannable layered architecture. Architecture diagrams and diagrams without a family only; skipped silently for other families. Skipped when (a) frames you wrote already hold the candidate nodes (no double-wrap), (b) every node shares a single nodeType (single band is pointless chrome), (c) the nodes of one type are scattered (a node of another type sits between two of them in a column), or (d) a band would overlap a frame or another band. The response doesn't say when banding was skipped.
   - Layers: to stack frames as rows, write each as a frame with containerType "layer", list the layers top to bottom in one frame's children (at the root they stack in the order they appear in elements), and leave layout off the layers and their cards. No anchors are needed.
     - A layer holds cards and plain frames (sub-groups that stay whole). In a new layout, cards in no layer stand above the stack when more of their lines run into it than out, else below.
-    - In a new layout, two cards side by side in one layer, or tied by sameRank, stand far enough apart for the label of the line between them. Two cards with another card between them, two in different frames, a card an edit adds beside a saved card and cards an edit adds to a saved layer keep the node spacing in that edit: shorten the label, or, outside a diagram with layer frames, name the line in autoLayout's elements in a later edit.
+    - Two cards side by side in one layer, or tied by sameRank in one frame, stand far enough apart for the label of the line between them, in a new layout and when an edit adds one beside the other. Two with another card between them get no such room: shorten the label. Two in different frames get none when the engine places them: shorten the label, or, in a diagram without pools, lanes or layer frames, name the line in autoLayout's elements in a later edit.
+    - An edit that joins two saved cards opens the room for the label, except in a diagram with pools, lanes or layer frames: there, shorten the label. In a stack of layers, autoLayout without elements also gives the room, but it moves every node.
     - Every layer is as wide as the widest, a layer wider than 1,400 px wraps into rows, and lines run through the layers. A stack runs top to bottom unless layoutStrategy.direction says otherwise, whatever the family's default; LR, RL or BT turns it.
     - In a stack of rows a layer keeps room left of its top row's first card so the line into it clears the title. A long title can widen every layer. In a stack of columns the layers keep no room. A saved stack whose top row's first card stands nearer a layer's left edge than the title needs is drawn with its layers wider to the left, on any draw. No card moves.
     - A line between two cards of a stack stays between its left and right borders (top and bottom in a stack of columns), and a layer it passes through gets room, so the stack can grow wider. A line with a card outside the stack at either end isn't held between its borders.
@@ -448,7 +453,9 @@ What a stack doesn't do (full behavior: https://zindex.ai/docs/reference/renderi
 - Stack other nodes: only a gcp:* card draws it. A node with another icon or none, an externalSystem node, and BPMN, sequence, ER, org chart and UI flow nodes ignore the key. On those, say it in the label; AWS has its own icons (AWS architecture, above).
 
 ## Refining auto-layout results
-Use align constraints (addConstraint with type "align") to align nodes within containers on a shared axis. Use order constraints to control spatial relationships between nodes (such as source leftOf target). When the engine places the children of a generic frame, it also aligns them on the layout axis, centering the group so nodes appear professionally aligned without manual intervention.
+Use align constraints (addConstraint with type "align") to line nodes up by their centers: axis "y" makes a row, "x" a column. Across the flow ("x" in LR and RL, "y" in TB and BT) the line is a rank: a new layout puts the nodes in one rank, and adding the constraint to a saved diagram places again the nodes that are out of line. Along the flow, and on either axis in a stack of layers and in AWS, Google Cloud, network, org chart and sequence diagrams, align moves placed nodes after the layout and doesn't look for free room, so check the render for overlaps.
+
+Use order constraints to control spatial relationships between nodes (such as source leftOf target). When the engine places the children of a generic frame, it also aligns them on the layout axis, centering the group so nodes appear professionally aligned without manual intervention.
 
 ## Order constraints
 Use type: "order" constraints to control node placement when the engine lays out every node. Example: { type: "order", source: "db", target: "api", relation: "rightOf" } places the database to the right of the API. Relations: leftOf, rightOf, above, below, sameRank.

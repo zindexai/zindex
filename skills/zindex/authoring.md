@@ -535,6 +535,8 @@ For module/group frames inside colored containers, the recommended alpha is rgba
 
 EDGES TO A FRAME AS A WHOLE. Edges may target a frame ID directly (not just nodes). An edge to a group (kind group) isn't drawn: a group has no box. The arrow then terminates at the frame's border, on the side facing the source, straight across where the source lines up and otherwise at the side's center. Use this when the connection is semantically abstract, such as "this thing depends on Regional Services" or "uses the Customer Managed Resources cluster", rather than a specific service inside. AWS Reference Architecture diagrams draw it the same way: a sidebar group gets one arrow to the group, not one to each service inside.
 
+Where an edge between other elements crosses the border at the place such an edge ends, the two are drawn side by side if the side has room. An edge to a frame and one from the same source to a node inside it can share one line: to part them, anchor the frame's edge to another side of the source.
+
 Two cases for using a frame as the target:
 
 1. Fan-out consolidation. When a source has multiple edges to siblings of a single parent frame and the connection is "this thing connects to the pool as a whole," prefer ONE edge to the parent frame.

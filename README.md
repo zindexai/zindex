@@ -99,7 +99,7 @@ Clients that support [Agent Plugins 1.0](https://agent-plugins.org/specification
 | `diagram_delete` | Deletes a diagram, with a 24-hour undo |
 | `diagram_share` | Publishes a diagram, makes or revokes share links, reports a problem or sends feedback |
 
-`diagram_delete` asks you to confirm. `diagram_share` asks before it publishes a diagram, makes a share link, reports a problem or sends feedback. The [MCP tools reference](https://zindex.ai/docs/tools/) has every input.
+`diagram_delete` and `diagram_share` ask you to confirm a delete, publish, share link, problem report or feedback. In ChatGPT, your permission setting for Zindex decides whether ChatGPT asks you first. The [MCP tools reference](https://zindex.ai/docs/tools/) has every input.
 
 ## What the tools send
 

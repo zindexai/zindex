@@ -127,9 +127,7 @@ You can't add a workspace. The person adds one, removes one or changes the defau
 - `unlink` with a `linkId` from `diagram_get` revokes one link, and without it every link. Unpublishing leaves share links working. Taking a link down stops new fetches at once; copies people already saved stay with them. What each kind shows: https://zindex.ai/docs/sharing/.
 - With `report` it sends one version to Zindex support (anonymized unless `anonymize` is false).
 
-The person confirms each of these except `unlink`. If a tool returns `CONFIRMATION_REQUIRED`, tell the person what will happen and call again with the `confirm` token only after they agree.
-
-Make these calls only once the person has asked for or agreed to that action, and say what each will do first. In some apps the call runs at once, without `CONFIRMATION_REQUIRED`: the app asked the person itself, or the person once chose to always allow every Zindex call.
+Make these calls only once the person has asked for or agreed to that action, and say what each will do first. Zindex then asks the person to confirm each except `unlink`: if a tool returns `CONFIRMATION_REQUIRED`, tell the person what will happen and call again with the `confirm` token only after they agree. Some apps run the call at once, without `CONFIRMATION_REQUIRED`, and may not ask the person first.
 
 ## What Zindex does not do
 
